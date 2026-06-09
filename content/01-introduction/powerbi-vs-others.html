@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power BI vs Excel vs Tableau | PowerBIbyRohan</title>
+  <meta name="description" content="An honest comparison to help you understand when each tool is the right choice and what this means for your career." />
+  <script>(function(){ var t=localStorage.getItem('rp_theme')||'light'; document.documentElement.setAttribute('data-theme',t); })();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/sidebar.css" />
+  <link rel="stylesheet" href="../../assets/css/content.css" />
+  <link rel="stylesheet" href="../../assets/css/tabs.css" />
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <div class="layout__main" id="main">
+
+    <div style="position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;pointer-events:none;">
+      <div id="reading-progress" style="height:100%;width:0%;background:linear-gradient(90deg,var(--brand-primary),var(--brand-accent));transition:width 0.1s linear;"></div>
+    </div>
+
+    <header class="topbar" role="banner">
+      <button class="topbar__menu-btn" id="mobile-menu-btn" aria-label="Open navigation">
+        <span style="width:16px;height:16px;display:flex;align-items:center;">&#9776;</span>
+      </button>
+      <nav class="topbar__breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <div class="topbar__actions">
+        <button class="topbar__action-btn" id="bookmark-btn" data-bookmark="powerbi-vs-others" aria-label="Bookmark this topic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="15" height="15"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+        </button>
+        <button class="topbar__theme-btn" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="15" height="15"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="15" height="15"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-body" data-topic-id="powerbi-vs-others">
+      <article class="article">
+
+        <header class="article__header">
+          <div class="article__meta">
+            <span class="badge badge--beginner">Beginner</span>
+            <span class="article__read-time">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              11 min read
+            </span>
+          </div>
+          <h1 class="article__title">Power BI vs Excel vs Tableau</h1>
+          <p class="article__subtitle">An honest comparison to help you understand when each tool is the right choice and what this means for your career.</p>
+          <div class="article__actions">
+            <button class="btn-complete" data-topic-id="powerbi-vs-others">Mark as Complete</button>
+            <button class="btn-bookmark" data-bookmark="powerbi-vs-others">Bookmark</button>
+          </div>
+        </header>
+
+        <div class="article__body">
+
+          <div data-tab="notes">
+
+            <h2 id="context">Why This Comparison Matters</h2>
+            <p>As someone learning Power BI, you will inevitably get asked in interviews or by clients: "why Power BI and not Excel or Tableau?" You need a thoughtful, honest answer. The tools are not competitors in a simple sense - they serve different purposes and often coexist in the same organization.</p>
+
+            <div class="callout callout--info">
+              <span class="callout__icon">💡</span>
+              <div class="callout__body">
+                <div class="callout__title">The Short Answer</div>
+                <p>Excel is for individual analysis and ad-hoc work. Power BI is for organizational reporting and shared dashboards. Tableau is Power BI's closest direct competitor - similar purpose, different strengths.</p>
+              </div>
+            </div>
+
+            <h2 id="excel">Excel</h2>
+            <p><strong>Best for:</strong> Ad-hoc analysis, quick one-off questions, small datasets, tasks where every stakeholder already knows the tool.</p>
+            <p><strong>Breaks down when:</strong> Data exceeds ~1M rows, reports need to be shared live across teams, multiple sources need to be combined reliably, or reports need automatic refresh.</p>
+
+            <h2 id="powerbi">Power BI</h2>
+            <p><strong>Best for:</strong> Organizational BI, shared dashboards, large datasets, automatic refresh, complex multi-table analysis, Microsoft ecosystem environments.</p>
+            <p><strong>Limitations:</strong> Desktop is Windows-only. Steeper learning curve than Excel. Less suited to free-form exploratory analysis.</p>
+
+            <h2 id="tableau">Tableau</h2>
+            <p><strong>Best for:</strong> Bespoke, publication-quality visualizations. Cross-platform development (Windows and Mac). Strong in academia and research.</p>
+            <p><strong>Limitations:</strong> Significantly more expensive than Power BI. Weaker Microsoft ecosystem integration. Losing market share to Power BI in the Indian job market.</p>
+
+            <h2 id="comparison">Side-by-Side Comparison</h2>
+            <table>
+              <thead><tr><th>Dimension</th><th>Excel</th><th>Power BI</th><th>Tableau</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Primary Use</strong></td><td>Ad-hoc, individual</td><td>Org-wide BI</td><td>Visual analytics</td></tr>
+                <tr><td><strong>Data Scale</strong></td><td>Up to ~1M rows</td><td>Tens of millions</td><td>Tens of millions</td></tr>
+                <tr><td><strong>Cost</strong></td><td>Included in M365</td><td>Desktop free; Pro affordable</td><td>Expensive</td></tr>
+                <tr><td><strong>OS Support</strong></td><td>Windows, Mac, Web</td><td>Windows only (Desktop)</td><td>Windows and Mac</td></tr>
+                <tr><td><strong>Sharing</strong></td><td>File copies</td><td>Power BI Service (live)</td><td>Tableau Server (live)</td></tr>
+                <tr><td><strong>Job Demand (India)</strong></td><td>Very High (baseline)</td><td>Very High (fastest growing)</td><td>Medium</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout--tip">
+              <span class="callout__icon">🎯</span>
+              <div class="callout__body">
+                <div class="callout__title">Career Advice</div>
+                <p>In the Indian job market right now, <strong>Power BI is the highest-demand BI skill</strong>, followed by SQL, then Tableau. Power BI + SQL is the combination most hiring managers want. Excel is assumed as a baseline, not a differentiator.</p>
+              </div>
+            </div>
+
+            <div class="mistakes-box">
+              <div class="mistakes-box__title">Common Mistakes in This Comparison</div>
+              <ul>
+                <li><strong>Saying Power BI is better than Excel.</strong> They solve different problems. Excel is often the right tool for ad-hoc work.</li>
+                <li><strong>Dismissing Tableau.</strong> Tableau has real strengths in visualization quality and cross-platform support.</li>
+                <li><strong>Underestimating modern Excel.</strong> Excel with Power Query and Power Pivot is far more capable than most people realize.</li>
+              </ul>
+            </div>
+
+            <div class="summary-box">
+              <div class="summary-box__title">Key Takeaways</div>
+              <ul>
+                <li><strong>Excel</strong> is for ad-hoc, individual analysis. It is a baseline skill, not a BI platform.</li>
+                <li><strong>Power BI</strong> is for organizational BI - shared, live, scalable dashboards. It excels in the Microsoft ecosystem.</li>
+                <li><strong>Tableau</strong> is Power BI's closest competitor. Stronger visualizations and Mac support; significantly more expensive.</li>
+                <li>In practice, <strong>Excel and Power BI coexist</strong> in most organizations - they solve different problems.</li>
+              </ul>
+            </div>
+          </div>
+          <div data-tab="mcq">
+
+            <div class="mcq-card">
+              <p class="mcq-card__question">An organization wants to publish a sales dashboard that 500 employees across 10 offices can access with live data. Which tool is most appropriate?</p>
+              <div class="mcq-card__options">
+                <div class="mcq-option" data-correct="false"><span class="mcq-option__marker">A</span><span class="mcq-option__text">Excel - email the file to everyone weekly</span></div>
+                <div class="mcq-option" data-correct="true"><span class="mcq-option__marker">B</span><span class="mcq-option__text">Power BI - publish to Power BI Service with scheduled refresh</span></div>
+                <div class="mcq-option" data-correct="false"><span class="mcq-option__marker">C</span><span class="mcq-option__text">Excel - share the file on SharePoint</span></div>
+                <div class="mcq-option" data-correct="false"><span class="mcq-option__marker">D</span><span class="mcq-option__text">None of the above</span></div>
+              </div>
+              <div class="mcq-card__explanation">B is correct. This scenario requires live data, organizational sharing at scale, and consistent access across locations - exactly what Power BI Service is designed for.</div>
+            </div>
+
+            <div class="mcq-card">
+              <p class="mcq-card__question">Which of the following is a genuine advantage Tableau has over Power BI?</p>
+              <div class="mcq-card__options">
+                <div class="mcq-option" data-correct="false"><span class="mcq-option__marker">A</span><span class="mcq-option__text">Lower cost per user</span></div>
+                <div class="mcq-option" data-correct="false"><span class="mcq-option__marker">B</span><span class="mcq-option__text">Better Microsoft ecosystem integration</span></div>
+                <div class="mcq-option" data-correct="true"><span class="mcq-option__marker">C</span><span class="mcq-option__text">Native Mac desktop application support</span></div>
+                <div class="mcq-option" data-correct="false"><span class="mcq-option__marker">D</span><span class="mcq-option__text">More in-demand in the Indian job market</span></div>
+              </div>
+              <div class="mcq-card__explanation">C is correct. Tableau Desktop runs natively on both Windows and Mac, which is a real advantage over Power BI Desktop which is Windows-only. Power BI is cheaper, has better Microsoft integration, and has higher demand in India.</div>
+            </div>
+          </div>
+          <div data-tab="interview">
+
+            <div class="interview-card" role="region">
+              <div class="interview-card__question">
+                <span class="interview-card__q-text">How does Power BI compare to Excel? When would you choose one over the other?</span>
+                <svg class="interview-card__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><path d="M6 4l4 4-4 4"/></svg>
+              </div>
+              <div class="interview-card__answer">
+                <p>Excel and Power BI serve complementary purposes. I use Excel for quick ad-hoc analysis, one-off calculations, and small datasets where I need flexibility and speed. I use Power BI when the work needs to be shared across an organization, updated automatically with live data, built on large datasets, or maintained over time. The key limitations that drive me to Power BI are Excel's file-based sharing model which creates version control chaos at scale, and its performance ceiling with large datasets. Most organizations need both tools working together.</p>
+              </div>
+            </div>
+          </div>
+          <div data-tab="practice">
+
+            <div class="exercise-box">
+              <div class="exercise-box__title">Tool Selection Exercise</div>
+              <p class="exercise-box__task">For each scenario, decide which tool is most appropriate and explain why: (1) A sales analyst needs to quickly calculate commission for 50 salespeople this month. (2) A company wants a live dashboard tracking daily orders that 200 managers can access from their phones. (3) A data journalist wants to create custom publication-quality charts for a news article. (4) An HR team wants to track attrition trends across 5 business units with data refreshing weekly.</p>
+              <p class="exercise-box__hint">Hint: Think about scale, sharing requirements, customization needs, and audience for each scenario.</p>
+            </div>
+          </div>
+
+        </div>
+
+
+        <nav class="prev-next" id="prev-next" aria-label="Topic navigation"></nav>
+      </article>
+
+      <aside class="toc-col" aria-label="Table of contents">
+        <div class="toc">
+          <div class="toc__title">On this page</div>
+          <div class="toc__list" id="toc-list"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <span class="page-footer__text">PowerBIbyRohan - Free forever</span>
+      <div class="page-footer__links">
+        <a href="https://www.linkedin.com/in/rohanpatil01/" target="_blank" rel="noopener" class="page-footer__link">LinkedIn</a>
+        <a href="https://github.com/RohanPatil01" target="_blank" rel="noopener" class="page-footer__link">GitHub</a>
+        <a href="https://www.instagram.com/rohanjpatil01" target="_blank" rel="noopener" class="page-footer__link">Instagram</a>
+      </div>
+    </footer>
+
+  </div>
+</div>
+<script src="../../assets/js/navigation.js"></script>
+<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/sidebar.js"></script>
+<script src="../../assets/js/tabs.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/content.js"></script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn Power BI from beginner to advanced with Rohan Patil. Structured notes, real projects, DAX reference, quizzes, and interview prep — all free." />
+  <title>PowerBIbyRohan</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+</head>
+
+<body>
+
+  <!-- ─── TOPBAR ──────────────────────────────────────────────── -->
+  <header class="home-topbar" id="home-topbar">
+    <div class="home-topbar__inner">
+
+      <a href="index.html" class="home-topbar__brand">
+        <span class="home-topbar__logo">RP</span>
+        <span class="home-topbar__name"><span style="color:var(--brand-primary);font-weight:800;">PowerBI</span><span style="color:var(--text-muted);font-weight:400;">byRohan</span></span>
+      </a>
+
+      <nav class="home-topbar__nav" aria-label="Main navigation">
+        <a href="#sections"      class="home-topbar__link">Curriculum</a>
+        <a href="#projects"      class="home-topbar__link">Projects</a>
+        <a href="#dax-reference" class="home-topbar__link">DAX Ref</a>
+        <a href="#instructor"    class="home-topbar__link">About</a>
+      </nav>
+
+      <div class="home-topbar__actions">
+        <button id="theme-toggle" class="home-topbar__theme-btn" aria-label="Toggle theme">
+          <!-- Sun icon -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <!-- Moon icon -->
+          <svg class="icon-moon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <a href="content/01-introduction/what-is-bi.html" class="btn btn--primary">
+          Start Learning →
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button class="home-topbar__mobile-menu" id="mobile-nav-btn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <nav>
+      <a href="#sections">Curriculum</a>
+      <a href="#projects">Projects</a>
+      <a href="#dax-reference">DAX Ref</a>
+      <a href="#instructor">About</a>
+      <a href="content/01-introduction/what-is-bi.html" class="btn btn--primary" style="margin-top:0.5rem">Start Learning →</a>
+    </nav>
+  </div>
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+
+
+  <main>
+
+    <!-- ─── HERO ─────────────────────────────────────────────── -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero__bg-grid" aria-hidden="true"></div>
+      <div class="hero__bg-glow" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+
+        <div class="hero__content">
+          <div class="hero__eyebrow">
+            <span class="hero__eyebrow-dot"></span>
+            Free · Structured · Beginner to Advanced
+          </div>
+
+          <h1 class="hero__title">
+            Master <span class="hero__title-highlight">Power BI</span><br/>
+            from Zero to Job-Ready
+          </h1>
+
+          <p class="hero__subtitle">
+            A complete learning platform built for students, freshers, and career-switchers.
+            Structured notes, real-world projects, DAX reference, quizzes, and interview prep —
+            all in one place, completely free.
+          </p>
+
+          <div class="hero__actions">
+            <a href="content/01-introduction/what-is-bi.html" class="btn btn--primary btn--lg">
+              Start Learning →
+            </a>
+            <a href="#sections" class="btn btn--ghost btn--lg">
+              View Curriculum
+            </a>
+          </div>
+
+          <div class="hero__stats">
+            <div class="hero__stat">
+              <span class="hero__stat-value">101</span>
+              <span class="hero__stat-label">Topics</span>
+            </div>
+            <div class="hero__stat-divider"></div>
+            <div class="hero__stat">
+              <span class="hero__stat-value">10</span>
+              <span class="hero__stat-label">Sections</span>
+            </div>
+            <div class="hero__stat-divider"></div>
+            <div class="hero__stat">
+              <span class="hero__stat-value">7</span>
+              <span class="hero__stat-label">Real Projects</span>
+            </div>
+            <div class="hero__stat-divider"></div>
+            <div class="hero__stat">
+              <span class="hero__stat-value">Free</span>
+              <span class="hero__stat-label">Always</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__card hero__card--main">
+            <div class="hero__card-header">
+              <div class="hero__card-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="hero__card-title">Sales Dashboard</span>
+            </div>
+            <div class="hero__card-body">
+              <div class="hero__mini-chart">
+                <div class="hero__bar" style="--h:45%"></div>
+                <div class="hero__bar" style="--h:70%"></div>
+                <div class="hero__bar" style="--h:55%"></div>
+                <div class="hero__bar" style="--h:90%"></div>
+                <div class="hero__bar" style="--h:65%"></div>
+                <div class="hero__bar" style="--h:80%"></div>
+                <div class="hero__bar hero__bar--active" style="--h:95%"></div>
+              </div>
+              <div class="hero__kpi-row">
+                <div class="hero__kpi">
+                  <span class="hero__kpi-val">₹42.6L</span>
+                  <span class="hero__kpi-label">Revenue</span>
+                </div>
+                <div class="hero__kpi">
+                  <span class="hero__kpi-val hero__kpi-val--up">↑ 18%</span>
+                  <span class="hero__kpi-label">vs Last Month</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__card hero__card--dax">
+            <div class="hero__dax-label">DAX</div>
+            <pre class="hero__dax-code"><code>Total Sales =
+  CALCULATE(
+    SUM(Sales[Amount]),
+    FILTER(ALL(Date),
+      Date[Year] = 2024
+    )
+  )</code></pre>
+          </div>
+
+          <div class="hero__card hero__card--progress">
+            <div class="hero__progress-label">Your Progress</div>
+            <div class="hero__progress-track">
+              <div class="hero__progress-fill"></div>
+            </div>
+            <div class="hero__progress-sub">Section 3 of 10 · Power Query</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ─── WHAT YOU'LL LEARN ─────────────────────────────────── -->
+    <section class="features" aria-labelledby="features-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="features-heading" class="section-title">Everything you need to learn Power BI</h2>
+          <p class="section-subtitle">Not just videos. A complete learning system designed for retention and real-world application.</p>
+        </div>
+
+        <div class="features__grid">
+
+          <div class="feature-card">
+            <div class="feature-card__icon">📖</div>
+            <h3 class="feature-card__title">Structured Notes</h3>
+            <p class="feature-card__desc">Every topic explained clearly with examples, diagrams, and real business context. No jargon without explanation.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">🧮</div>
+            <h3 class="feature-card__title">DAX Reference</h3>
+            <p class="feature-card__desc">Searchable library of DAX functions with syntax, examples, and common mistakes. Bookmark your most-used formulas.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">🏗️</div>
+            <h3 class="feature-card__title">Real Projects</h3>
+            <p class="feature-card__desc">7 end-to-end dashboards — Sales, HR, Finance, Retail, Supply Chain and more. Built to add directly to your portfolio.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">✅</div>
+            <h3 class="feature-card__title">Quizzes & MCQs</h3>
+            <p class="feature-card__desc">Topic-level MCQs and section quizzes to test your understanding before moving on. Answers explained, not just shown.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">💼</div>
+            <h3 class="feature-card__title">Interview Prep</h3>
+            <p class="feature-card__desc">Beginner to advanced interview questions, DAX scenarios, case studies, and model answers curated from real interviews.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card__icon">📈</div>
+            <h3 class="feature-card__title">Progress Tracking</h3>
+            <p class="feature-card__desc">Mark topics complete, bookmark pages for revision, and track your progress across all 10 sections — saved locally.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ─── CURRICULUM SECTIONS ──────────────────────────────── -->
+    <section class="sections" id="sections" aria-labelledby="curriculum-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="curriculum-heading" class="section-title">Complete Curriculum</h2>
+          <p class="section-subtitle">101 topics across 10 sections. Structured to build on each other — from BI concepts to job-ready skills.</p>
+        </div>
+
+        <div class="curriculum__grid" id="curriculum-grid">
+          <!-- Rendered by home.js from NAV_CONFIG -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ─── LEARNING PATH ────────────────────────────────────── -->
+    <section class="learning-path" aria-labelledby="path-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="path-heading" class="section-title">Recommended Learning Path</h2>
+          <p class="section-subtitle">Follow this sequence for the smoothest progression from zero to job-ready.</p>
+        </div>
+
+        <div class="path__steps">
+          <div class="path__step">
+            <div class="path__step-num">01</div>
+            <div class="path__step-body">
+              <h3 class="path__step-title">Understand BI & Analytics</h3>
+              <p class="path__step-desc">Get the big picture — what BI is, why it matters, and where Power BI fits in the analytics ecosystem.</p>
+              <a href="content/01-introduction/what-is-bi.html" class="path__step-link">Start here →</a>
+            </div>
+          </div>
+          <div class="path__connector" aria-hidden="true"></div>
+
+          <div class="path__step">
+            <div class="path__step-num">02</div>
+            <div class="path__step-body">
+              <h3 class="path__step-title">Learn the Interface & Fundamentals</h3>
+              <p class="path__step-desc">Get comfortable with Power BI Desktop, data sources, and the basics of loading data.</p>
+              <a href="content/02-powerbi-fundamentals/powerbi-ecosystem.html" class="path__step-link">Explore →</a>
+            </div>
+          </div>
+          <div class="path__connector" aria-hidden="true"></div>
+
+          <div class="path__step">
+            <div class="path__step-num">03</div>
+            <div class="path__step-body">
+              <h3 class="path__step-title">Master Power Query</h3>
+              <p class="path__step-desc">Clean, transform, and shape your data. This is where 60% of your real work happens.</p>
+              <a href="content/03-power-query/pq-interface.html" class="path__step-link">Explore →</a>
+            </div>
+          </div>
+          <div class="path__connector" aria-hidden="true"></div>
+
+          <div class="path__step">
+            <div class="path__step-num">04</div>
+            <div class="path__step-body">
+              <h3 class="path__step-title">Build Solid Data Models</h3>
+              <p class="path__step-desc">Star schema, relationships, cardinality — the foundation that makes your DAX work correctly.</p>
+              <a href="content/04-data-modeling/what-is-data-model.html" class="path__step-link">Explore →</a>
+            </div>
+          </div>
+          <div class="path__connector" aria-hidden="true"></div>
+
+          <div class="path__step">
+            <div class="path__step-num">05</div>
+            <div class="path__step-body">
+              <h3 class="path__step-title">Learn DAX</h3>
+              <p class="path__step-desc">From basic measures to CALCULATE, context, and time intelligence. The skill that separates analysts from developers.</p>
+              <a href="content/05-dax/what-is-dax.html" class="path__step-link">Explore →</a>
+            </div>
+          </div>
+          <div class="path__connector" aria-hidden="true"></div>
+
+          <div class="path__step">
+            <div class="path__step-num">06</div>
+            <div class="path__step-body">
+              <h3 class="path__step-title">Build Real Dashboards</h3>
+              <p class="path__step-desc">Apply everything you've learned. Build 7 real-world dashboards for your portfolio.</p>
+              <a href="content/08-projects/project-sales.html" class="path__step-link">Start building →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ─── DAX QUICK REFERENCE PREVIEW ─────────────────────── -->
+    <section class="dax-preview" id="dax-reference" aria-labelledby="dax-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="dax-heading" class="section-title">DAX Function Reference</h2>
+          <p class="section-subtitle">Quick lookup for the most commonly used DAX functions. Full reference with examples in the course.</p>
+        </div>
+
+        <div class="dax-preview__grid">
+
+          <div class="dax-card">
+            <div class="dax-card__header">
+              <span class="dax-card__name">CALCULATE</span>
+              <span class="dax-card__category">Filter</span>
+            </div>
+            <pre class="dax-card__code"><code>CALCULATE(
+  expression,
+  filter1,
+  filter2, ...
+)</code></pre>
+            <p class="dax-card__desc">Evaluates an expression in a modified filter context. The most powerful function in DAX.</p>
+          </div>
+
+          <div class="dax-card">
+            <div class="dax-card__header">
+              <span class="dax-card__name">SUMX</span>
+              <span class="dax-card__category">Iterator</span>
+            </div>
+            <pre class="dax-card__code"><code>SUMX(
+  table,
+  expression
+)</code></pre>
+            <p class="dax-card__desc">Iterates over each row of a table, evaluates an expression, and returns the sum.</p>
+          </div>
+
+          <div class="dax-card">
+            <div class="dax-card__header">
+              <span class="dax-card__name">DATEYTD</span>
+              <span class="dax-card__category">Time Intelligence</span>
+            </div>
+            <pre class="dax-card__code"><code>TOTALYTD(
+  expression,
+  dates
+)</code></pre>
+            <p class="dax-card__desc">Calculates the year-to-date value of an expression. Requires a marked date table.</p>
+          </div>
+
+          <div class="dax-card">
+            <div class="dax-card__header">
+              <span class="dax-card__name">RELATED</span>
+              <span class="dax-card__category">Relationship</span>
+            </div>
+            <pre class="dax-card__code"><code>RELATED(
+  column
+)</code></pre>
+            <p class="dax-card__desc">Returns a related value from another table following a many-to-one relationship.</p>
+          </div>
+
+        </div>
+
+        <div class="dax-preview__cta">
+          <a href="content/05-dax/dax-reference.html" class="btn btn--primary">
+            View Full DAX Reference →
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ─── INSTRUCTOR ────────────────────────────────────────── -->
+    <section class="instructor" id="instructor" aria-labelledby="instructor-heading">
+      <div class="section-inner">
+        <div class="instructor__card">
+
+          <div class="instructor__avatar-wrap">
+            <div class="instructor__avatar">RP</div>
+            <div class="instructor__avatar-ring" aria-hidden="true"></div>
+          </div>
+
+          <div class="instructor__content">
+            <p class="instructor__eyebrow">Your Instructor</p>
+            <h2 id="instructor-heading" class="instructor__name">Rohan Patil</h2>
+            <p class="instructor__tagline">Power BI Developer & Educator</p>
+            <p class="instructor__bio">
+              This platform is built to give every student the structured, practical Power BI
+              education they deserve — completely free. Every topic is designed around what
+              actually gets asked in interviews and used on the job, not just textbook theory.
+            </p>
+
+            <div class="instructor__social">
+              <a href="https://www.linkedin.com/in/rohanpatil01/" target="_blank" rel="noopener" class="instructor__social-link instructor__social-link--linkedin">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </a>
+              <a href="https://github.com/RohanPatil01" target="_blank" rel="noopener" class="instructor__social-link instructor__social-link--github">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                GitHub
+              </a>
+              <a href="https://www.instagram.com/rohanjpatil01" target="_blank" rel="noopener" class="instructor__social-link instructor__social-link--instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                Instagram
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ─── FINAL CTA ─────────────────────────────────────────── -->
+    <section class="final-cta" aria-labelledby="cta-heading">
+      <div class="section-inner">
+        <div class="final-cta__inner">
+          <h2 id="cta-heading" class="final-cta__title">Ready to become a Power BI Developer?</h2>
+          <p class="final-cta__sub">Start with the basics. Build up to real dashboards. Land the job.</p>
+          <a href="content/01-introduction/what-is-bi.html" class="btn btn--primary btn--lg">
+            Begin from the Start →
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────── -->
+  <footer class="home-footer">
+    <div class="section-inner">
+      <div class="home-footer__inner">
+        <div class="home-footer__brand">
+          <span class="home-topbar__logo" style="width:28px;height:28px;font-size:0.75rem">RP</span>
+          <span class="home-footer__name">PowerBIbyRohan</span>
+        </div>
+        <p class="home-footer__note">Free forever. Built for students.</p>
+        <div class="home-footer__links">
+          <a href="https://www.linkedin.com/in/rohanpatil01/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/RohanPatil01" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/rohanjpatil01" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Scripts — order matters -->
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
+
+</body>
+</html>

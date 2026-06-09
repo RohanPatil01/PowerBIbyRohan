@@ -1,0 +1,475 @@
+/* ═══════════════════════════════════════════════════════════════
+   main.css — Learn Power BI with Rohan Patil
+   Core design tokens, reset, typography, and base layout.
+   All colors, spacing, and fonts are defined here as variables.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── GOOGLE FONTS ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+
+/* ─── DESIGN TOKENS : LIGHT THEME (default) ────────────────── */
+:root {
+  /* Brand */
+  --brand-primary:       #F5A623;
+  --brand-secondary:     #E8861A;
+  --brand-accent:        #FF6B35;
+  --brand-glow:          rgba(245, 166, 35, 0.18);
+
+  /* Backgrounds */
+  --bg-base:             #FAFAF8;
+  --bg-surface:          #FFFFFF;
+  --bg-surface-2:        #F4F3EE;
+  --bg-sidebar:          #1A1A2E;
+  --bg-code:             #1E1E2E;
+  --bg-hover:            rgba(245, 166, 35, 0.08);
+
+  /* Text */
+  --text-primary:        #0F0F0F;
+  --text-secondary:      #4A4A4A;
+  --text-muted:          #888888;
+  --text-inverse:        #FFFFFF;
+  --text-code:           #E2B96F;
+  --text-sidebar:        #C8C8D4;
+  --text-sidebar-active: #FFFFFF;
+
+  /* Borders */
+  --border-light:        #E8E6DF;
+  --border-medium:       #D4D0C8;
+  --border-focus:        var(--brand-primary);
+
+  /* Difficulty badges */
+  --badge-beginner-bg:      #D4EDDA;
+  --badge-beginner-text:    #155724;
+  --badge-intermediate-bg:  #FFF3CD;
+  --badge-intermediate-text:#856404;
+  --badge-advanced-bg:      #F8D7DA;
+  --badge-advanced-text:    #721C24;
+  --badge-all-bg:           #D1ECF1;
+  --badge-all-text:         #0C5460;
+
+  /* Shadows */
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:    0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:    0 8px 24px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+  --shadow-brand: 0 4px 20px rgba(245, 166, 35, 0.25);
+
+  /* Layout */
+  --sidebar-width:        280px;
+  --sidebar-collapsed:    64px;
+  --topbar-height:        60px;
+  --content-max-width:    860px;
+  --content-padding:      2.5rem;
+
+  /* Radius */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-display: 'Sora', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* Transitions */
+  --transition-fast:   0.15s ease;
+  --transition-base:   0.25s ease;
+  --transition-slow:   0.4s ease;
+
+  /* Z-index layers */
+  --z-sidebar:  100;
+  --z-topbar:   200;
+  --z-overlay:  300;
+  --z-modal:    400;
+  --z-tooltip:  500;
+}
+
+
+/* ─── DESIGN TOKENS : DARK THEME ────────────────────────────── */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg-base:             #0D0D14;
+  --bg-surface:          #13131F;
+  --bg-surface-2:        #1A1A2A;
+  --bg-sidebar:          #0A0A12;
+  --bg-code:             #0D0D16;
+  --bg-hover:            rgba(245, 166, 35, 0.10);
+
+  /* Text */
+  --text-primary:        #F0F0F0;
+  --text-secondary:      #B0B0C0;
+  --text-muted:          #666680;
+  --text-inverse:        #0F0F0F;
+  --text-code:           #FFD080;
+  --text-sidebar:        #9090A8;
+  --text-sidebar-active: #FFFFFF;
+
+  /* Borders */
+  --border-light:        #1E1E30;
+  --border-medium:       #2A2A40;
+
+  /* Difficulty badges — slightly muted for dark */
+  --badge-beginner-bg:      rgba(21, 87, 36, 0.35);
+  --badge-beginner-text:    #75D996;
+  --badge-intermediate-bg:  rgba(133, 100, 4, 0.30);
+  --badge-intermediate-text:#FFD166;
+  --badge-advanced-bg:      rgba(114, 28, 36, 0.30);
+  --badge-advanced-text:    #FF8A95;
+  --badge-all-bg:           rgba(12, 84, 96, 0.30);
+  --badge-all-text:         #7FD4E0;
+
+  /* Shadows — more dramatic on dark */
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:    0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg:    0 8px 24px rgba(0,0,0,0.5);
+  --shadow-brand: 0 4px 20px rgba(245, 166, 35, 0.20);
+}
+
+
+/* ─── RESET ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.7;
+  transition: background-color var(--transition-base), color var(--transition-base);
+  overflow-x: hidden;
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--brand-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--brand-secondary);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+}
+
+
+/* ─── TYPOGRAPHY SCALE ──────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem);   }
+h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+h4 { font-size: 1.15rem; }
+h5 { font-size: 1rem;    }
+h6 { font-size: 0.9rem;  }
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+em {
+  font-style: italic;
+}
+
+small {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+
+/* ─── CODE BLOCKS ───────────────────────────────────────────── */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--bg-code);
+  color: var(--text-code);
+  padding: 0.15em 0.45em;
+  border-radius: var(--radius-sm);
+}
+
+pre {
+  background: var(--bg-code);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  overflow-x: auto;
+  position: relative;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border-medium);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-code);
+}
+
+/* Copy button on code blocks */
+.copy-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--bg-surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-family: var(--font-body);
+  transition: all var(--transition-fast);
+}
+
+.copy-btn:hover {
+  background: var(--brand-primary);
+  color: white;
+  border-color: var(--brand-primary);
+}
+
+
+/* ─── DIFFICULTY BADGES ─────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge--beginner     { background: var(--badge-beginner-bg);     color: var(--badge-beginner-text);     }
+.badge--intermediate { background: var(--badge-intermediate-bg); color: var(--badge-intermediate-text); }
+.badge--advanced     { background: var(--badge-advanced-bg);     color: var(--badge-advanced-text);     }
+.badge--all          { background: var(--badge-all-bg);          color: var(--badge-all-text);          }
+
+
+/* ─── LAYOUT SHELL ──────────────────────────────────────────── */
+/* Sidebar is position:fixed, so layout root is just a block container.
+   .layout__main uses margin-left to stay clear of the fixed sidebar.
+   This eliminates the unwanted gap that display:flex was causing. */
+.layout {
+  display: block;
+  min-height: 100vh;
+}
+
+/* .layout__sidebar is kept for backwards compat but the actual
+   sidebar element uses class="sidebar" — see sidebar.css */
+.layout__sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: var(--z-sidebar);
+  transition: width var(--transition-base), transform var(--transition-base);
+  overflow: hidden;
+}
+
+.layout__sidebar.collapsed {
+  width: var(--sidebar-collapsed);
+}
+
+.layout__main {
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left var(--transition-base);
+  width: calc(100% - var(--sidebar-width));
+}
+
+.layout__main.sidebar-collapsed {
+  margin-left: var(--sidebar-collapsed);
+  width: calc(100% - var(--sidebar-collapsed));
+}
+
+.layout__topbar {
+  height: var(--topbar-height);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  gap: 1rem;
+}
+
+.layout__content {
+  flex: 1;
+  padding: var(--content-padding);
+  max-width: calc(var(--content-max-width) + var(--content-padding) * 2);
+}
+
+.layout__footer {
+  border-top: 1px solid var(--border-light);
+  padding: 1.5rem var(--content-padding);
+  background: var(--bg-surface);
+}
+
+
+/* ─── UTILITY CLASSES ───────────────────────────────────────── */
+
+/* Visually hidden (accessible) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Flex helpers */
+.flex        { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between{ display: flex; align-items: center; justify-content: space-between; }
+.flex-gap-sm { gap: 0.5rem; }
+.flex-gap-md { gap: 1rem; }
+.flex-gap-lg { gap: 1.5rem; }
+
+/* Spacing */
+.mt-0  { margin-top: 0; }
+.mt-sm { margin-top: 0.5rem; }
+.mt-md { margin-top: 1rem; }
+.mt-lg { margin-top: 1.5rem; }
+.mt-xl { margin-top: 2.5rem; }
+.mb-md { margin-bottom: 1rem; }
+.mb-lg { margin-bottom: 1.5rem; }
+
+/* Text */
+.text-muted    { color: var(--text-muted); }
+.text-brand    { color: var(--brand-primary); }
+.text-center   { text-align: center; }
+.text-sm       { font-size: 0.875rem; }
+.text-mono     { font-family: var(--font-mono); }
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--border-light);
+  margin: 1.5rem 0;
+}
+
+
+/* ─── SCROLLBAR STYLING ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-medium); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+
+/* ─── SELECTION ─────────────────────────────────────────────── */
+::selection {
+  background: var(--brand-glow);
+  color: var(--text-primary);
+}
+
+
+/* ─── FOCUS STYLES (Accessibility) ─────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+
+/* ─── MOBILE OVERLAY (when sidebar open on mobile) ──────────── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: calc(var(--z-sidebar) - 1);
+  backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.active {
+  display: block;
+}
+
+
+/* ─── RESPONSIVE BREAKPOINTS ────────────────────────────────── */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --content-padding: 1.75rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root {
+    --content-padding: 1.25rem;
+  }
+
+  .layout__sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+
+  .layout__sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .layout__main {
+    margin-left: 0 !important;
+  }
+}
