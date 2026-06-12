@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="../../assets/css/sidebar.css" />
   <link rel="stylesheet" href="../../assets/css/content.css" />
   <link rel="stylesheet" href="../../assets/css/tabs.css" />
+  <link rel="stylesheet" href="../../assets/css/search.css" />
+  <link rel="stylesheet" href="../../assets/css/phase2.css" />
 </head>
 <body>
 <div class="layout">
@@ -31,6 +33,11 @@
       </button>
       <nav class="topbar__breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
       <div class="topbar__actions">
+        <button class="topbar__search-btn" data-search-trigger aria-label="Search topics">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="13" height="13"><circle cx="6.5" cy="6.5" r="4"/><path d="M11 11l2.5 2.5"/></svg>
+          Search
+          <span class="search-shortcut">/</span>
+        </button>
         <button class="topbar__action-btn" id="bookmark-btn" data-bookmark="why-organizations-use-bi" aria-label="Bookmark this topic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="15" height="15"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
         </button>
@@ -217,5 +224,9 @@
 <script src="../../assets/js/tabs.js"></script>
 <script src="../../assets/js/quiz.js"></script>
 <script src="../../assets/js/content.js"></script>
+<script src="../../assets/js/search-index.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/keyboard.js"></script>
+<script src="../../assets/js/phase2.js"></script>
 </body>
 </html>

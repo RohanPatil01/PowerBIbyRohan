@@ -134,11 +134,27 @@
 /* ─── MOBILE ────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .topic-tabs {
-    padding: 0 1.25rem;
+    padding: 0 1rem;
+    gap: 0;
   }
 
   .topic-tab {
-    padding: 0.6rem 0.7rem;
-    font-size: 0.78rem;
+    padding: 0.6rem 0.65rem;
+    font-size: 0.76rem;
+    gap: 0.3rem;
+    flex-shrink: 0;
+  }
+
+  /* Hide tab icons on very small screens to save space */
+  .topic-tab i,
+  .topic-tab svg {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .topic-tab {
+    padding: 0.55rem 0.5rem;
+    font-size: 0.72rem;
   }
 }

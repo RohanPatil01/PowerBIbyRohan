@@ -1138,6 +1138,7 @@
 
   .home-topbar__inner {
     justify-content: space-between;
+    padding: 0 1rem;
   }
 
   .features__grid {
@@ -1145,12 +1146,96 @@
   }
 
   .section-inner {
-    padding: 3.5rem 1.25rem;
+    padding: 3rem 1rem;
   }
 
+  /* Hero: full width single column */
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem 1rem;
+    text-align: center;
+  }
+
+  .hero__subtitle {
+    margin: 0 auto 1.5rem;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__stats {
+    justify-content: center;
+  }
+
+  /* Hide floating cards on mobile - too complex */
+  .hero__visual {
+    display: none;
+  }
+
+  /* Curriculum: single column */
+  .curriculum__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* DAX preview: single column */
+  .dax-preview__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Instructor card: stacked */
+  .instructor__card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    gap: 1.25rem;
+  }
+
+  .instructor__social {
+    justify-content: center;
+  }
+
+  /* Learning path */
+  .path__step {
+    gap: 1rem;
+  }
+
+  .path__step-num {
+    width: 40px;
+    height: 40px;
+    font-size: 0.78rem;
+  }
+
+  /* Footer */
   .home-footer__inner {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.75rem;
+  }
+
+  .btn--lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .section-inner {
+    padding: 2.5rem 0.75rem;
+  }
+
+  .hero__title {
+    font-size: 1.8rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 }

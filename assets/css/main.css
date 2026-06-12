@@ -473,3 +473,42 @@ pre code {
     margin-left: 0 !important;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE - complete overrides
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+
+  /* Layout: sidebar hidden off-screen, main fills full width */
+  .layout__main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: 280px !important;
+    transition: transform var(--transition-base);
+    z-index: var(--z-sidebar);
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Sidebar overlay */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: calc(var(--z-sidebar) - 1);
+  }
+
+  .sidebar-overlay.active {
+    display: block;
+  }
+
+}

@@ -1,0 +1,414 @@
+/* ═══════════════════════════════════════════════════════════════
+   search.css + keyboard.css
+   Search modal, results, shortcut toast, shortcuts help modal.
+   ═══════════════════════════════════════════════════════════════ */
+
+
+/* ─── SEARCH TRIGGER BUTTON ─────────────────────────────────── */
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.search-trigger:hover {
+  border-color: var(--brand-primary);
+  color: var(--text-primary);
+}
+
+.search-trigger kbd {
+  font-size: 0.68rem;
+  padding: 0.1rem 0.35rem;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-medium);
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+
+/* ─── SEARCH MODAL BACKDROP ─────────────────────────────────── */
+.search-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+}
+
+.search-modal.is-open {
+  display: block;
+}
+
+.search-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+
+/* ─── SEARCH MODAL BOX ──────────────────────────────────────── */
+.search-modal__box {
+  position: absolute;
+  top: 15vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 620px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(245,166,35,0.1);
+  overflow: hidden;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ─── SEARCH INPUT AREA ─────────────────────────────────────── */
+.search-modal__header {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.search-modal__input-wrap {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 1.1rem;
+  gap: 0.75rem;
+}
+
+.search-modal__icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.search-modal__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-width: 0;
+}
+
+.search-modal__input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-modal__esc {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.4rem;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-medium);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+
+/* ─── SEARCH RESULTS AREA ───────────────────────────────────── */
+.search-modal__results {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.search-modal__hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search-modal__shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.search-modal__shortcuts kbd {
+  font-size: 0.68rem;
+  padding: 0.1rem 0.35rem;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-medium);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+}
+
+
+/* ─── SEARCH RESULT ITEM ────────────────────────────────────── */
+.search-result {
+  display: block;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: background var(--transition-fast);
+  cursor: pointer;
+  margin-bottom: 0.15rem;
+}
+
+.search-result:hover,
+.search-result.is-focused {
+  background: var(--bg-hover);
+}
+
+.search-result.is-focused {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: -2px;
+}
+
+.search-result__header {
+  margin-bottom: 0.25rem;
+}
+
+.search-result__section {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-primary);
+  font-family: var(--font-display);
+}
+
+.search-result__title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+  font-family: var(--font-display);
+}
+
+.search-result__excerpt {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.search-result__title mark,
+.search-result__excerpt mark {
+  background: rgba(245,166,35,0.2);
+  color: var(--brand-primary);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+
+/* ─── SEARCH EMPTY STATE ────────────────────────────────────── */
+.search-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.search-empty__icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.5;
+}
+
+.search-empty__text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.search-empty__hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+
+/* ─── SHORTCUT TOAST ────────────────────────────────────────── */
+.shortcut-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--bg-sidebar);
+  color: rgba(255,255,255,0.9);
+  font-size: 0.82rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-tooltip);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.shortcut-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* ─── SHORTCUTS HELP MODAL ──────────────────────────────────── */
+.shortcuts-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+}
+
+.shortcuts-modal.is-open {
+  display: block;
+}
+
+.shortcuts-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(3px);
+}
+
+.shortcuts-modal__box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92%;
+  max-width: 520px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 1.75rem;
+}
+
+.shortcuts-modal__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.shortcuts-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+}
+
+.shortcuts-modal__group-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  margin-bottom: 0.65rem;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.shortcut-row kbd {
+  font-size: 0.68rem;
+  padding: 0.15rem 0.4rem;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-medium);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+  box-shadow: 0 1px 0 var(--border-medium);
+}
+
+
+/* ─── SEARCH BUTTON IN TOPBAR ───────────────────────────────── */
+.topbar__search-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.topbar__search-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.topbar__search-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.topbar__search-btn .search-shortcut {
+  font-size: 0.65rem;
+  padding: 0.1rem 0.3rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+}
+
+
+/* ─── MOBILE ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .search-modal__box {
+    top: 5vh;
+    max-height: 88vh;
+    width: 96%;
+  }
+
+  .search-modal__hint {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .search-modal__shortcuts {
+    display: none;
+  }
+
+  .shortcuts-modal__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar__search-btn .search-shortcut {
+    display: none;
+  }
+}

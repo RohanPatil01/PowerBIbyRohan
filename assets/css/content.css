@@ -1145,8 +1145,9 @@
 
 
 /* ─── RESPONSIVE ────────────────────────────────────────────── */
+
+/* Tablet: hide TOC, let article fill space */
 @media (max-width: 1160px) {
-  /* When viewport too narrow for article + TOC, hide TOC and let article fill space */
   .toc-col {
     display: none;
   }
@@ -1158,28 +1159,177 @@
   }
 }
 
+/* Mobile: complete layout overhaul */
 @media (max-width: 768px) {
+
+  /* Topbar */
+  .topbar {
+    padding: 0 1rem;
+    gap: 0.6rem;
+  }
+
   .topbar__menu-btn {
     display: flex;
   }
 
+  /* Show only Home in breadcrumb on mobile */
   .topbar__breadcrumb-item:not(.topbar__breadcrumb-item--home) {
     display: none;
   }
 
-  .topbar__breadcrumb-sep:not(:last-of-type) {
+  .topbar__breadcrumb-sep {
     display: none;
   }
 
+  /* Page body: single column, full width */
   .page-body {
-    padding: 1.5rem 1.25rem;
+    display: block;
+    padding: 1rem;
+    max-width: 100%;
+    width: 100%;
   }
 
+  /* Article: full width, no fixed sizing */
+  .article {
+    width: 100%;
+    max-width: 100%;
+    flex-shrink: 1;
+  }
+
+  /* TOC hidden on mobile */
+  .toc-col {
+    display: none;
+  }
+
+  /* Article header */
+  .article__header {
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .article__title {
+    font-size: 1.5rem;
+  }
+
+  .article__actions {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-complete,
+  .btn-bookmark {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.85rem;
+  }
+
+  /* Article body typography */
+  .article__body h2 { font-size: 1.2rem; margin-top: 1.75rem; }
+  .article__body h3 { font-size: 1rem;   margin-top: 1.25rem; }
+  .article__body p  { font-size: 0.93rem; }
+
+  /* Tables: scroll horizontally instead of overflowing */
+  .article__body table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+
+  /* Code blocks: scroll horizontally */
+  pre {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.8rem;
+    padding: 1rem;
+  }
+
+  /* Callout boxes */
+  .callout {
+    padding: 0.9rem 1rem;
+    gap: 0.6rem;
+  }
+
+  /* Prev/next: single column */
   .prev-next {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 
   .prev-next__btn--next {
     text-align: left;
   }
+
+  /* MCQ cards */
+  .mcq-card {
+    padding: 1rem;
+  }
+
+  .mcq-option {
+    padding: 0.55rem 0.75rem;
+  }
+
+  /* Quiz footer buttons */
+  .quiz-submit-btn,
+  .quiz-retry-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Interview cards */
+  .interview-card__question {
+    padding: 0.9rem 1rem;
+  }
+
+  /* Exercise box */
+  .exercise-box {
+    padding: 1.1rem 1.25rem;
+  }
+
+  /* Summary and mistakes boxes */
+  .summary-box,
+  .mistakes-box {
+    padding: 1.1rem 1.25rem;
+  }
+
+  /* Page footer */
+  .page-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .page-footer__links {
+    gap: 0.75rem;
+  }
+
+}
+
+/* Small mobile (iPhone SE, 375px) */
+@media (max-width: 390px) {
+
+  .page-body {
+    padding: 0.75rem;
+  }
+
+  .article__title {
+    font-size: 1.3rem;
+  }
+
+  .article__meta {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .topbar__actions {
+    gap: 0.35rem;
+  }
+
+  .topbar__action-btn,
+  .topbar__theme-btn {
+    width: 30px;
+    height: 30px;
+  }
+
 }
